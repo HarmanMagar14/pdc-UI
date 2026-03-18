@@ -12,15 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('showtimes', function (Blueprint $table) {
-            $table->id('showtime_id');
+            $table->id('id');
             $table->unsignedBigInteger('movie_id');
             $table->unsignedBigInteger('hall_id');
             $table->dateTime('start_time');
             $table->dateTime('end_time');
             $table->decimal('price', 10, 2);
             
-            $table->foreign('movie_id')->references('movie_id')->on('movies')->onDelete('cascade');
-            $table->foreign('hall_id')->references('hall_id')->on('halls')->onDelete('cascade');
+            $table->foreign('movie_id')->references('id')->on('movies')->onDelete('cascade');
+            $table->foreign('hall_id')->references('id')->on('halls')->onDelete('cascade');
         });
     }
 

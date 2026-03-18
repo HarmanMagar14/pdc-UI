@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('movies', function (Blueprint $table) {
-            $table->id('movie_id');
+            $table->id('id');
             $table->string('title', 150);
             $table->text('description');
             $table->integer('duration');
             $table->date('release_date');
             $table->unsignedBigInteger('genre_id');
             
-            $table->foreign('genre_id')->references('genre_id')->on('genres')->onDelete('cascade');
+            $table->foreign('genre_id')->references('id')->on('genres')->onDelete('cascade');
         });
     }
 

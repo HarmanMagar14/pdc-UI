@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('payments', function (Blueprint $table) {
-            $table->id('payment_id');
+            $table->id('id');
             $table->unsignedBigInteger('booking_id')->unique();
             $table->decimal('amount', 10, 2);
-            $table->string('payment_method', 50);
-            $table->string('payment_status', 20);
-            $table->dateTime('payment_date');
+            $table->string('method', 50);
+            $table->string('status', 20);
+            $table->dateTime('date');
             
-            $table->foreign('booking_id')->references('booking_id')->on('bookings')->onDelete('cascade');
+            $table->foreign('booking_id')->references('id')->on('bookings')->onDelete('cascade');
         });
     }
 

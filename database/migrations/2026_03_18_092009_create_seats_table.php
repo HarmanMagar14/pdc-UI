@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('seats', function (Blueprint $table) {
-            $table->id('seat_id');
+            $table->id('id');
             $table->unsignedBigInteger('hall_id');
-            $table->string('seat_number', 10);
+            $table->string('number', 10);
             $table->string('row_number', 5);
             
-            $table->foreign('hall_id')->references('hall_id')->on('halls')->onDelete('cascade');
+            $table->foreign('hall_id')->references('id')->on('halls')->onDelete('cascade');
         });
     }
 
